@@ -1,0 +1,124 @@
+@use 'variables' as v;
+
+// ─── Responsive ──────────────────────────────────────────────────────────────
+@mixin sm { @media (min-width: #{v.$bp-sm}) { @content; } }
+@mixin md { @media (min-width: #{v.$bp-md}) { @content; } }
+@mixin lg { @media (min-width: #{v.$bp-lg}) { @content; } }
+@mixin xl { @media (min-width: #{v.$bp-xl}) { @content; } }
+@mixin max-md { @media (max-width: #{v.$bp-md - 1px}) { @content; } }
+@mixin max-lg { @media (max-width: #{v.$bp-lg - 1px}) { @content; } }
+
+// ─── Flex helpers ─────────────────────────────────────────────────────────────
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+@mixin flex-col {
+  display: flex;
+  flex-direction: column;
+}
+
+// ─── Glass card ──────────────────────────────────────────────────────────────
+@mixin glass-card($dark: true) {
+  @if $dark {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    backdrop-filter: blur(20px);
+  } @else {
+    background: rgba(255, 255, 255, 0.8);
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    backdrop-filter: blur(20px);
+  }
+  border-radius: v.$radius-lg;
+}
+
+// ─── Text truncate ───────────────────────────────────────────────────────────
+@mixin truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+// ─── Scrollbar ───────────────────────────────────────────────────────────────
+@mixin custom-scrollbar {
+  &::-webkit-scrollbar { width: 4px; height: 4px; }
+  &::-webkit-scrollbar-track { background: transparent; }
+  &::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: v.$radius-full;
+  }
+}
+
+// ─── Focus ring ──────────────────────────────────────────────────────────────
+@mixin focus-ring {
+  outline: none;
+  &:focus-visible {
+    outline: 2px solid v.$accent-primary;
+    outline-offset: 2px;
+  }
+}
+
+// ─── Button base ─────────────────────────────────────────────────────────────
+@mixin btn-base {
+  display: inline-flex;
+  align-items: center;
+  gap: v.$space-2;
+  padding: v.$space-2 + 2 v.$space-4;
+  border-radius: v.$radius-md;
+  font-family: v.$font-body;
+  font-weight: 500;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: all v.$transition-base;
+  border: none;
+  @include focus-ring;
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+// ─── Input base ──────────────────────────────────────────────────────────────
+@mixin input-base {
+  width: 100%;
+  padding: v.$space-2 + 2 v.$space-3;
+  border-radius: v.$radius-md;
+  font-family: v.$font-body;
+  font-size: 0.875rem;
+  transition: all v.$transition-fast;
+  @include focus-ring;
+}
+
+// ─── Gradient text ───────────────────────────────────────────────────────────
+@mixin gradient-text($gradient) {
+  background: $gradient;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+// ─── Shimmer animation ───────────────────────────────────────────────────────
+@mixin shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.0) 0%,
+    rgba(255, 255, 255, 0.05) 50%,
+    rgba(255, 255, 255, 0.0) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}

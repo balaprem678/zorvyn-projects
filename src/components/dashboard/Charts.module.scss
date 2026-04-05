@@ -1,0 +1,134 @@
+@use '../../styles/variables' as v;
+@use '../../styles/mixins' as m;
+
+.charts-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: v.$space-5;
+  margin-bottom: v.$space-6;
+
+  @include m.lg {
+    grid-template-columns: 1.6fr 1fr;
+  }
+}
+
+.chart-card {
+  background: var(--bg-2);
+  border: 1px solid var(--border);
+  border-radius: v.$radius-lg;
+  padding: v.$space-6;
+  animation: fadeIn 0.4s ease 0.2s both;
+
+  &__header {
+    @include m.flex-between;
+    margin-bottom: v.$space-5;
+    flex-wrap: wrap;
+    gap: v.$space-2;
+  }
+
+  &__title {
+    font-family: v.$font-display;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    letter-spacing: -0.01em;
+  }
+
+  &__sub {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+
+  &__legend {
+    display: flex;
+    align-items: center;
+    gap: v.$space-4;
+    flex-wrap: wrap;
+  }
+
+  &__legend-item {
+    display: flex;
+    align-items: center;
+    gap: v.$space-1 + 2;
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    font-weight: 500;
+  }
+
+  &__legend-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+  }
+
+  &__body {
+    height: 260px;
+    position: relative;
+  }
+}
+
+// Spending breakdown bars (categorical)
+.spend-list {
+  display: flex;
+  flex-direction: column;
+  gap: v.$space-3;
+}
+
+.spend-item {
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: v.$space-1;
+  }
+
+  &__left {
+    display: flex;
+    align-items: center;
+    gap: v.$space-2;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    font-weight: 500;
+  }
+
+  &__dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  &__right {
+    display: flex;
+    align-items: center;
+    gap: v.$space-3;
+  }
+
+  &__amount {
+    font-family: v.$font-mono;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--text-primary);
+  }
+
+  &__pct {
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    width: 32px;
+    text-align: right;
+  }
+
+  &__bar {
+    height: 4px;
+    background: var(--bg-4);
+    border-radius: v.$radius-full;
+    overflow: hidden;
+
+    &-fill {
+      height: 100%;
+      border-radius: v.$radius-full;
+      transition: width 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+  }
+}

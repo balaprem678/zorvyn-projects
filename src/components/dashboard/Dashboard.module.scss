@@ -1,0 +1,24 @@
+@use '../../styles/variables' as v;
+@use '../../styles/mixins' as m;
+
+.dashboard {
+  // top-level page wrapper for dashboard view
+}
+
+.dashboard__recent-header {
+  margin-bottom: v.$space-4;
+}
+
+.dashboard__recent-title {
+  font-family: v.$font-display;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.01em;
+}
+
+.dashboard__recent-sub {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}

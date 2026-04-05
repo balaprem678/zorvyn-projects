@@ -1,0 +1,291 @@
+@use 'variables' as v;
+@use 'mixins' as m;
+
+// ─── Google Fonts Import ─────────────────────────────────────────────────────
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+
+// ─── CSS Custom Properties ───────────────────────────────────────────────────
+:root {
+  // Dark mode (default)
+  --bg-0: #{v.$dark-bg-0};
+  --bg-1: #{v.$dark-bg-1};
+  --bg-2: #{v.$dark-bg-2};
+  --bg-3: #{v.$dark-bg-3};
+  --bg-4: #{v.$dark-bg-4};
+  --surface: #{v.$dark-surface};
+  --border: #{v.$dark-border};
+  --border-strong: #{v.$dark-border-strong};
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  --shadow: #{v.$shadow-md};
+  --sidebar-bg: #0a0f1e;
+  --header-bg: rgba(8, 11, 18, 0.85);
+  --input-bg: rgba(255, 255, 255, 0.05);
+  --input-border: rgba(255, 255, 255, 0.1);
+  --card-hover: rgba(255, 255, 255, 0.04);
+  --scrollbar: rgba(255, 255, 255, 0.12);
+
+  // Accent — same in both modes
+  --accent: #{v.$accent-primary};
+  --accent-2: #{v.$accent-secondary};
+  --green: #{v.$accent-green};
+  --red: #{v.$accent-red};
+  --amber: #{v.$accent-amber};
+  --cyan: #{v.$accent-cyan};
+  --blue: #{v.$accent-blue};
+}
+
+[data-theme='light'] {
+  --bg-0: #{v.$light-bg-0};
+  --bg-1: #{v.$light-bg-1};
+  --bg-2: #{v.$light-bg-2};
+  --bg-3: #{v.$light-bg-3};
+  --bg-4: #{v.$light-bg-4};
+  --surface: #{v.$light-surface};
+  --border: #{v.$light-border};
+  --border-strong: #{v.$light-border-strong};
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #94a3b8;
+  --sidebar-bg: #ffffff;
+  --header-bg: rgba(240, 244, 252, 0.9);
+  --input-bg: #ffffff;
+  --input-border: rgba(0, 0, 0, 0.12);
+  --card-hover: rgba(0, 0, 0, 0.02);
+  --scrollbar: rgba(0, 0, 0, 0.15);
+  --shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+}
+
+// ─── Reset & Base ─────────────────────────────────────────────────────────────
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: v.$font-body;
+  background-color: var(--bg-0);
+  color: var(--text-primary);
+  line-height: 1.6;
+  transition: background-color v.$transition-base, color v.$transition-base;
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  cursor: pointer;
+  font-family: v.$font-body;
+}
+
+input, select, textarea {
+  font-family: v.$font-body;
+}
+
+// ─── Scrollbar ────────────────────────────────────────────────────────────────
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar);
+  border-radius: v.$radius-full;
+}
+
+// ─── Animations ──────────────────────────────────────────────────────────────
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInLeft {
+  from { opacity: 0; transform: translateX(-20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(99, 102, 241, 0.2); }
+  50% { box-shadow: 0 0 0 8px rgba(99, 102, 241, 0); }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+// ─── Layout Shell ─────────────────────────────────────────────────────────────
+.app-shell {
+  display: flex;
+  min-height: 100vh;
+}
+
+.main-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  margin-left: v.$sidebar-width;
+  transition: margin-left v.$transition-base;
+  min-width: 0;
+
+  @include m.max-lg {
+    margin-left: 0;
+  }
+}
+
+.page-wrapper {
+  flex: 1;
+  padding: v.$space-6;
+  max-width: 1440px;
+  width: 100%;
+  animation: fadeIn 0.3s ease;
+
+  @include m.max-md {
+    padding: v.$space-4;
+  }
+}
+
+// ─── Common Components ────────────────────────────────────────────────────────
+.card {
+  background: var(--bg-2);
+  border: 1px solid var(--border);
+  border-radius: v.$radius-lg;
+  padding: v.$space-6;
+  transition: all v.$transition-base;
+
+  &:hover {
+    border-color: var(--border-strong);
+    background: var(--card-hover);
+  }
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px v.$space-2 + 2;
+  border-radius: v.$radius-full;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+
+  &--income {
+    background: rgba(16, 185, 129, 0.12);
+    color: v.$accent-green;
+    border: 1px solid rgba(16, 185, 129, 0.2);
+  }
+
+  &--expense {
+    background: rgba(244, 63, 94, 0.12);
+    color: v.$accent-red;
+    border: 1px solid rgba(244, 63, 94, 0.2);
+  }
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: v.$space-1;
+  padding: 3px v.$space-2 + 2;
+  border-radius: v.$radius-full;
+  font-size: 0.72rem;
+  font-weight: 500;
+  background: var(--bg-3);
+  color: var(--text-secondary);
+  border: 1px solid var(--border);
+}
+
+// ─── Section Headers ─────────────────────────────────────────────────────────
+.section-header {
+  @include m.flex-between;
+  margin-bottom: v.$space-6;
+  flex-wrap: wrap;
+  gap: v.$space-3;
+
+  &__title {
+    font-family: v.$font-display;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-primary);
+  }
+
+  &__sub {
+    font-size: 0.875rem;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+}
+
+// ─── Empty State ─────────────────────────────────────────────────────────────
+.empty-state {
+  @include m.flex-center;
+  flex-direction: column;
+  gap: v.$space-3;
+  padding: v.$space-16 v.$space-8;
+  text-align: center;
+
+  &__icon {
+    font-size: 3rem;
+    opacity: 0.3;
+  }
+
+  &__title {
+    font-family: v.$font-display;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+  }
+
+  &__desc {
+    font-size: 0.875rem;
+    color: var(--text-muted);
+    max-width: 300px;
+  }
+}
+
+// ─── Utility classes ─────────────────────────────────────────────────────────
+.text-green { color: v.$accent-green !important; }
+.text-red { color: v.$accent-red !important; }
+.text-muted { color: var(--text-muted) !important; }
+.text-secondary { color: var(--text-secondary) !important; }
+.font-mono { font-family: v.$font-mono !important; }
+.font-display { font-family: v.$font-display !important; }
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: v.$space-5;
+  @include m.md { grid-template-columns: repeat(2, 1fr); }
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: v.$space-5;
+  @include m.md { grid-template-columns: repeat(2, 1fr); }
+  @include m.xl { grid-template-columns: repeat(3, 1fr); }
+}
+
+.grid-4 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: v.$space-4;
+  @include m.lg { grid-template-columns: repeat(4, 1fr); }
+}

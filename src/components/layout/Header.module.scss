@@ -1,0 +1,79 @@
+@use '../../styles/variables' as v;
+@use '../../styles/mixins' as m;
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: v.$z-sticky - 1;
+  background: var(--header-bg);
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(20px);
+  height: v.$header-height;
+  padding: 0 v.$space-6;
+  @include m.flex-between;
+  gap: v.$space-4;
+
+  @include m.max-md { padding: 0 v.$space-4; }
+
+  &__left {
+    display: flex;
+    align-items: center;
+    gap: v.$space-4;
+  }
+
+  &__hamburger {
+    display: none;
+    @include m.flex-center;
+    width: 36px;
+    height: 36px;
+    border-radius: v.$radius-md;
+    border: 1px solid var(--border);
+    background: var(--bg-3);
+    color: var(--text-secondary);
+    cursor: pointer;
+    font-size: 1.1rem;
+    transition: all v.$transition-fast;
+    flex-shrink: 0;
+
+    @include m.max-lg { display: flex; }
+
+    &:hover {
+      background: var(--bg-4);
+      color: var(--text-primary);
+    }
+  }
+
+  &__page-title {
+    font-family: v.$font-display;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    letter-spacing: -0.02em;
+  }
+
+  &__right {
+    display: flex;
+    align-items: center;
+    gap: v.$space-3;
+  }
+
+  &__date {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    font-family: v.$font-mono;
+    @include m.max-md { display: none; }
+  }
+
+  &__avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: v.$radius-full;
+    background: v.$gradient-primary;
+    @include m.flex-center;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: white;
+    border: 2px solid rgba(99, 102, 241, 0.3);
+    flex-shrink: 0;
+  }
+}

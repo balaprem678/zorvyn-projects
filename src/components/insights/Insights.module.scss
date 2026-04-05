@@ -1,0 +1,239 @@
+@use '../../styles/variables' as v;
+@use '../../styles/mixins' as m;
+
+.insights-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: v.$space-5;
+
+  @include m.md {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  @include m.xl {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+// ─── Insight Card ─────────────────────────────────────────────────────────────
+.insight-card {
+  background: var(--bg-2);
+  border: 1px solid var(--border);
+  border-radius: v.$radius-lg;
+  padding: v.$space-5;
+  animation: fadeIn 0.4s ease both;
+  transition: all v.$transition-base;
+
+  @for $i from 1 through 6 {
+    &:nth-child(#{$i}) { animation-delay: #{($i - 1) * 0.08}s; }
+  }
+
+  &:hover {
+    border-color: var(--border-strong);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow);
+  }
+
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: v.$space-4;
+  }
+
+  &__label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  &__icon {
+    width: 34px;
+    height: 34px;
+    border-radius: v.$radius-md;
+    @include m.flex-center;
+    font-size: 0.95rem;
+  }
+
+  &__value {
+    font-family: v.$font-display;
+    font-size: 2rem;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    margin-bottom: v.$space-2;
+  }
+
+  &__desc {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    line-height: 1.5;
+  }
+
+  &__bar {
+    margin-top: v.$space-4;
+    height: 6px;
+    background: var(--bg-4);
+    border-radius: v.$radius-full;
+    overflow: hidden;
+
+    &-fill {
+      height: 100%;
+      border-radius: v.$radius-full;
+      transition: width 1s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+  }
+
+  &__tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: v.$space-3;
+    padding: 4px 10px;
+    border-radius: v.$radius-full;
+    font-size: 0.72rem;
+    font-weight: 600;
+    background: var(--bg-3);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+  }
+}
+
+// ─── Monthly comparison table ─────────────────────────────────────────────────
+.monthly-card {
+  background: var(--bg-2);
+  border: 1px solid var(--border);
+  border-radius: v.$radius-lg;
+  overflow: hidden;
+  animation: fadeIn 0.4s ease 0.3s both;
+  grid-column: 1 / -1;
+
+  @include m.xl {
+    grid-column: span 2;
+  }
+
+  &__header {
+    @include m.flex-between;
+    padding: v.$space-5;
+    border-bottom: 1px solid var(--border);
+    flex-wrap: wrap;
+    gap: v.$space-2;
+  }
+
+  &__title {
+    font-family: v.$font-display;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--text-primary);
+  }
+
+  &__sub {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+}
+
+.monthly-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.84rem;
+
+  th {
+    padding: v.$space-2 + 2 v.$space-4;
+    text-align: left;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    background: var(--bg-3);
+    white-space: nowrap;
+  }
+
+  td {
+    padding: v.$space-3 v.$space-4;
+    border-top: 1px solid var(--border);
+    vertical-align: middle;
+  }
+
+  tbody tr {
+    transition: background v.$transition-fast;
+    &:hover { background: var(--card-hover); }
+    &.current { background: rgba(99, 102, 241, 0.04); }
+  }
+
+  .month-name {
+    font-weight: 600;
+    color: var(--text-primary);
+    font-family: v.$font-mono;
+    font-size: 0.82rem;
+  }
+
+  .income-val { color: v.$accent-green; font-family: v.$font-mono; font-weight: 600; }
+  .expense-val { color: v.$accent-red; font-family: v.$font-mono; font-weight: 600; }
+  .balance-val {
+    font-family: v.$font-mono;
+    font-weight: 700;
+    &.pos { color: v.$accent-green; }
+    &.neg { color: v.$accent-red; }
+  }
+
+  .change-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    padding: 2px 8px;
+    border-radius: v.$radius-full;
+    font-size: 0.7rem;
+    font-weight: 700;
+
+    &.up { background: rgba(244, 63, 94, 0.1); color: v.$accent-red; }
+    &.down { background: rgba(16, 185, 129, 0.1); color: v.$accent-green; }
+    &.neutral { background: var(--bg-3); color: var(--text-muted); }
+  }
+}
+
+// ─── Observations ─────────────────────────────────────────────────────────────
+.observations-card {
+  background: var(--bg-2);
+  border: 1px solid var(--border);
+  border-radius: v.$radius-lg;
+  padding: v.$space-5;
+  animation: fadeIn 0.4s ease 0.4s both;
+
+  &__title {
+    font-family: v.$font-display;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: v.$space-4;
+  }
+}
+
+.obs-list {
+  display: flex;
+  flex-direction: column;
+  gap: v.$space-3;
+}
+
+.obs-item {
+  display: flex;
+  gap: v.$space-3;
+  padding: v.$space-3;
+  background: var(--bg-3);
+  border: 1px solid var(--border);
+  border-radius: v.$radius-md;
+  font-size: 0.83rem;
+  line-height: 1.5;
+  color: var(--text-secondary);
+  transition: all v.$transition-fast;
+
+  &:hover {
+    border-color: var(--border-strong);
+    color: var(--text-primary);
+  }
+
+  &__emoji { font-size: 1rem; flex-shrink: 0; margin-top: 1px; }
+}
